@@ -1,0 +1,324 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--max-width);
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wordmark {
+  justify-self: start;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink-primary);
+  /* Compensate trailing tracking so optical width matches text. */
+  margin-right: -0.18em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ─── Desktop nav ───────────────────────────────── */
+
+.nav {
+  justify-self: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 36px);
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  transition: color 200ms var(--ease-quiet);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: var(--accent-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-quiet);
+}
+
+.navLink:hover {
+  color: var(--ink-primary);
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+  background: var(--border-strong);
+}
+
+.navLinkActive {
+  color: var(--ink-primary);
+}
+
+.navLinkActive::after,
+.navLinkActive:hover::after {
+  transform: scaleX(1);
+  background: var(--accent-brass);
+}
+
+/* ─── Actions ───────────────────────────────────── */
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bagTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink-primary);
+  transition:
+    border-color 200ms var(--ease-quiet),
+    background-color 200ms var(--ease-quiet);
+}
+
+.bagTrigger:hover {
+  border-color: var(--ink-primary);
+  background: var(--bg-surface);
+}
+
+.bagCount {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-brass);
+}
+
+.bookButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--radius-sm);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background-color 200ms var(--ease-quiet),
+    color 200ms var(--ease-quiet);
+}
+
+.bookButton:hover {
+  background: transparent;
+  color: var(--ink-primary);
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.menuIcon {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 10px;
+}
+
+.menuIcon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink-primary);
+  transition:
+    transform 260ms var(--ease-quiet),
+    top 260ms var(--ease-quiet);
+}
+
+.menuIcon span:first-child {
+  top: 0;
+}
+
+.menuIcon span:last-child {
+  top: 9px;
+}
+
+.menuIconOpen span:first-child {
+  top: 4.5px;
+  transform: rotate(45deg);
+}
+
+.menuIconOpen span:last-child {
+  top: 4.5px;
+  transform: rotate(-45deg);
+}
+
+/* ─── Mobile menu ───────────────────────────────── */
+
+.mobileMenu {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .wordmark {
+    font-size: 17px;
+  }
+
+  .bagWord {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .wordmark {
+    font-size: 18px;
+  }
+
+  .nav,
+  .bookButton {
+    display: none;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .bagTrigger {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobileMenu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px var(--gutter) 24px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+    box-shadow: 0 18px 30px -24px rgb(28 25 23 / 0.35);
+    animation: slideDown 260ms var(--ease-quiet);
+  }
+
+  .mobileMenu[hidden] {
+    display: none;
+  }
+
+  .mobileList li + li {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .mobileLinkActive {
+    color: var(--ink-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-brass);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  .mobileBook {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 379px) {
+  .inner {
+    gap: 8px;
+  }
+
+  .wordmark {
+    font-size: 16px;
+  }
+
+  .bagTrigger {
+    padding: 0 10px;
+  }
+}
