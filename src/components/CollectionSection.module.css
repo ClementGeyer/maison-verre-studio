@@ -1,0 +1,234 @@
+.section {
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.title {
+  margin-top: 12px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
+}
+
+.filter:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.filterActive,
+.filterActive:hover {
+  border-color: var(--bg-dark);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  transition: border-color var(--motion-micro) var(--ease-micro);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--border-strong);
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px 24px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.bottle {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  transition: transform var(--motion-micro) var(--ease-micro);
+}
+
+.card:hover .bottle {
+  transform: translateY(-4px);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+
+.cardEyebrow {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.name {
+  margin-top: 8px;
+  font-size: 28px;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.priceValue {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.notes {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.notes div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 13px;
+}
+
+.notes dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.notes dd {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.inspect {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 18px 0 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+/* Stretch the button's hit area across the whole card. */
+.inspect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.inspect span {
+  transition: transform var(--motion-micro) var(--ease-micro);
+}
+
+.card:hover .inspect span {
+  transform: translateX(4px);
+}
+
+.inspect:focus-visible {
+  outline: none;
+}
+
+.inspect:focus-visible::after {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottle {
+    max-width: 200px;
+  }
+}

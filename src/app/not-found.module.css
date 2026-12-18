@@ -1,0 +1,86 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  max-width: var(--max-width);
+  min-height: calc(70vh - var(--header-height));
+  margin: 0 auto;
+  padding: clamp(48px, 9vw, 112px) var(--gutter);
+}
+
+.frame {
+  max-width: 640px;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.title {
+  margin-top: 20px;
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent-brass);
+}
+
+.lede {
+  max-width: 46ch;
+  margin: 24px auto 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition:
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
+}
+
+.primary {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.primary:hover {
+  background: transparent;
+  color: var(--ink-primary);
+}
+
+.secondary {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.secondary:hover {
+  border-color: var(--ink-primary);
+}

@@ -1,0 +1,236 @@
+.hero {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 24px);
+  align-items: center;
+  max-width: var(--max-width);
+  /* Fill the 16:10 fold (1440×900, 1280×800) without exceeding it. */
+  min-height: min(calc(100svh - var(--header-height)), 820px);
+  margin: 0 auto;
+  padding: clamp(40px, 6svh, 64px) var(--gutter);
+}
+
+.copy {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-right: clamp(0px, 3vw, 40px);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.title {
+  max-width: 11em;
+  text-wrap: balance;
+  margin-top: 22px;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.6rem, 4.8vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent-brass);
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
+}
+
+.primary {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.primary:hover {
+  background: transparent;
+  color: var(--ink-primary);
+}
+
+.secondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--ink-primary);
+}
+
+.secondary:hover {
+  border-color: var(--bg-dark);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  align-self: stretch;
+  margin-top: clamp(32px, 6svh, 56px);
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.meta li {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.meta li + li::before {
+  content: "·";
+  margin: 0 14px;
+  color: var(--border-strong);
+}
+
+.gallery {
+  grid-column: 8 / span 5;
+  min-width: 0;
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 36px) clamp(16px, 2.5vw, 32px) clamp(28px, 3.5vw, 44px);
+  border: 1px solid var(--border-hairline);
+  background: #fcf9f4;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.bottle {
+  position: relative;
+  width: 100%;
+  height: auto;
+  /* Keep the still-life inside the fold at 1280×800. */
+  max-height: min(540px, calc(100svh - var(--header-height) - 230px));
+  min-height: 280px;
+  aspect-ratio: 4 / 5;
+}
+
+.plate {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 959px) {
+  .inner {
+    min-height: 0;
+    row-gap: 48px;
+  }
+
+  .copy,
+  .gallery {
+    grid-column: 1 / -1;
+  }
+
+  .copy {
+    padding-right: 0;
+  }
+
+  .gallery {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+
+  .bottle {
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 479px) {
+  .lead {
+    font-size: 16px;
+  }
+
+  .actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+
+  .primary,
+  .secondary {
+    width: 100%;
+  }
+
+  .meta {
+    flex-direction: column;
+  }
+
+  .meta li + li::before {
+    content: none;
+  }
+
+  .bottle {
+    min-height: 0;
+  }
+}
