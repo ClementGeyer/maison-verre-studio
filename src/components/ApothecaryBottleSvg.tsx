@@ -11,6 +11,8 @@ export interface ApothecaryBottleSvgProps {
   size?: BottleSizeLabel;
   labelTitle: string;
   labelSubtitle?: string;
+  /** Optional compounding date printed between the subtitle and the batch code. */
+  labelDate?: string;
   batchCode?: string;
   /** Reduced detail for small renders (collection cards). */
   compact?: boolean;
@@ -48,11 +50,45 @@ export function glassTintForFamily(family: FragranceFamily): GlassTint {
   return "clear";
 }
 
-/** Shrinks the label title so long names never overflow the label. */
-function fitFontSize(text: string, maxWidth: number, base: number): number {
-  // Cormorant caps average roughly 0.62em per glyph once tracked.
-  const estimated = text.length * base * 0.62;
-  return estimated > maxWidth ? Math.max(6, (maxWidth / (text.length * 0.62)) * 0.98) : base;
+/** Cormorant caps average roughly 0.62em per glyph once tracked. */
+const SERIF_GLYPH = 0.62;
+/** JetBrains Mono advance width is 0.6em. */
+const MONO_GLYPH = 0.6;
+
+interface FittedLine {
+  text: string;
+  fontSize: number;
+  /** Set only when even the minimum size would overflow — condenses glyphs to fit. */
+  textLength?: number;
+}
+
+/**
+ * Shrinks a single line of label text so it never overflows the label,
+ * falling back to glyph condensing once the minimum legible size is reached.
+ */
+function fitLine(
+  text: string,
+  maxWidth: number,
+  base: number,
+  min: number,
+  glyph: number,
+  letterSpacing: number,
+): FittedLine {
+  const width = (size: number) => text.length * (size * glyph + letterSpacing);
+  if (width(base) <= maxWidth) return { text, fontSize: base };
+  const ideal = (maxWidth / text.length - letterSpacing) / glyph;
+  if (ideal >= min) return { text, fontSize: ideal * 0.98 };
+  return { text, fontSize: min, textLength: maxWidth };
+}
+
+/** Splits a long title onto two balanced lines at the space nearest its middle. */
+function splitTitle(text: string): string[] {
+  const middle = text.length / 2;
+  let best = -1;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === " " && (best === -1 || Math.abs(i - middle) < Math.abs(best - middle))) best = i;
+  }
+  return best === -1 ? [text] : [text.slice(0, best), text.slice(best + 1)];
 }
 
 /**
@@ -66,6 +102,7 @@ export default function ApothecaryBottleSvg({
   size = "50ml",
   labelTitle,
   labelSubtitle,
+  labelDate,
   batchCode,
   compact = false,
   showArch,
@@ -119,8 +156,74 @@ export default function ApothecaryBottleSvg({
   const labelH = g.h * 0.44;
   const labelX = CX - labelW / 2;
   const labelY = top + g.h * 0.36;
+  const textW = labelW - 10;
   const titleText = labelTitle.toUpperCase();
-  const titleSize = fitFontSize(titleText, labelW - 10, compact ? 11 : 10.5);
+  const titleBase = compact ? 11 : 10.5;
+  const titleLetterSpacing = 0.4;
+  // SERIF_GLYPH already accounts for tracking, so no extra letter-spacing in the estimate.
+  const singleTitle = fitLine(titleText, textW, titleBase, 6, SERIF_GLYPH, 0);
+  // Long names wrap onto two lines rather than being condensed (or, on a dated
+  // bespoke label, shrunk below a comfortable size).
+  const shouldWrap = singleTitle.textLength !== undefined || (Boolean(labelDate) && singleTitle.fontSize < 8);
+  const titleLines: FittedLine[] =
+    shouldWrap && splitTitle(titleText).length === 2
+      ? (() => {
+          const parts = splitTitle(titleText).map((part) =>
+            fitLine(part, textW, titleBase * 0.85, 5.5, SERIF_GLYPH, 0),
+          );
+          const shared = Math.min(...parts.map((part) => part.fontSize));
+          return parts.map((part) => ({ ...part, fontSize: shared }));
+        })()
+      : [singleTitle];
+  const subtitleLine = labelSubtitle
+    ? fitLine(labelSubtitle.toUpperCase(), textW, 4.4, 3.2, MONO_GLYPH, 0.6)
+    : null;
+  const dateLine = labelDate ? fitLine(labelDate.toUpperCase(), textW, 3.8, 3, MONO_GLYPH, 0.6) : null;
+  const showBatch = Boolean(batchCode) && !compact;
+
+  // Original fixed rhythm for the collection (short, single-line names without a date);
+  // otherwise a flow layout stacks title → subtitle → date, centred between rule and batch code.
+  const legacy = !dateLine && titleLines.length === 1;
+  const rule = labelY + labelH * (legacy ? 0.27 : 0.22);
+  const brandY = labelY + labelH * (legacy ? 0.2 : 0.16);
+  const batchY = labelY + labelH * (legacy ? 0.86 : 0.88);
+
+  let titleYs: number[];
+  let subtitleY = labelY + labelH * 0.68;
+  let dateY = 0;
+  if (legacy) {
+    titleYs = [labelY + labelH * (labelSubtitle ? 0.5 : 0.56)];
+  } else {
+    const SERIF_CAP = 0.68;
+    const MONO_CAP = 0.73;
+    const regionTop = rule + 2;
+    const regionBottom = batchY - 4 * MONO_CAP - 2.5;
+    const stackHeight = (titleSize: number) =>
+      titleLines.length * titleSize * SERIF_CAP +
+      (titleLines.length - 1) * titleSize * 0.4 +
+      (subtitleLine ? 2.6 + subtitleLine.fontSize * MONO_CAP : 0) +
+      (dateLine ? 2.4 + dateLine.fontSize * MONO_CAP : 0);
+    // Shrink the title (never below 5px) until the stack fits the label.
+    let titleSize = titleLines[0].fontSize;
+    while (stackHeight(titleSize) > regionBottom - regionTop && titleSize > 5) titleSize -= 0.25;
+    for (const line of titleLines) {
+      if (line.fontSize > titleSize) line.fontSize = titleSize;
+    }
+    let y = regionTop + Math.max(0, (regionBottom - regionTop - stackHeight(titleSize)) / 2);
+    titleYs = [];
+    for (let index = 0; index < titleLines.length; index += 1) {
+      y += (index === 0 ? 0 : titleSize * 0.4) + titleSize * SERIF_CAP;
+      titleYs.push(y);
+    }
+    if (subtitleLine) {
+      y += 2.6 + subtitleLine.fontSize * MONO_CAP;
+      subtitleY = y;
+    }
+    if (dateLine) {
+      y += 2.4 + dateLine.fontSize * MONO_CAP;
+      dateY = y;
+    }
+  }
 
   const a11y = title
     ? { role: "img" as const, "aria-labelledby": ids.title }
@@ -272,7 +375,7 @@ export default function ApothecaryBottleSvg({
         />
         <text
           x={CX}
-          y={labelY + labelH * 0.2}
+          y={brandY}
           textAnchor="middle"
           fontSize="4.6"
           letterSpacing="1.1"
@@ -283,54 +386,70 @@ export default function ApothecaryBottleSvg({
         </text>
         <line
           x1={labelX + labelW * 0.3}
-          y1={labelY + labelH * 0.27}
+          y1={rule}
           x2={labelX + labelW * 0.7}
-          y2={labelY + labelH * 0.27}
+          y2={rule}
           stroke="#B8AC99"
           strokeWidth="0.5"
         />
-        <text
-          x={CX}
-          y={labelY + labelH * (labelSubtitle ? 0.5 : 0.56)}
-          textAnchor="middle"
-          fontSize={titleSize.toFixed(2)}
-          fontWeight="500"
-          letterSpacing="0.4"
-          fill="#1C1917"
-          style={SERIF}
-        >
-          {titleText}
-        </text>
-        {labelSubtitle ? (
+        {titleLines.map((line, index) => (
+          <text
+            key={index}
+            x={CX}
+            y={titleYs[index]}
+            textAnchor="middle"
+            fontSize={line.fontSize.toFixed(2)}
+            fontWeight="500"
+            letterSpacing={titleLetterSpacing}
+            fill="#1C1917"
+            style={SERIF}
+            textLength={line.textLength}
+            lengthAdjust={line.textLength ? "spacingAndGlyphs" : undefined}
+          >
+            {line.text}
+          </text>
+        ))}
+        {subtitleLine ? (
           <text
             x={CX}
-            y={labelY + labelH * 0.68}
+            y={subtitleY}
             textAnchor="middle"
-            fontSize="4.4"
+            fontSize={subtitleLine.fontSize.toFixed(2)}
             letterSpacing="0.6"
             fill="#57534E"
             style={MONO}
+            textLength={subtitleLine.textLength}
+            lengthAdjust={subtitleLine.textLength ? "spacingAndGlyphs" : undefined}
           >
-            {labelSubtitle.toUpperCase()}
+            {subtitleLine.text}
           </text>
         ) : null}
-        {batchCode && !compact ? (
+        {dateLine ? (
           <text
             x={CX}
-            y={labelY + labelH * 0.86}
+            y={dateY}
             textAnchor="middle"
-            fontSize="4"
-            letterSpacing="0.5"
-            fill="#716B63"
+            fontSize={dateLine.fontSize.toFixed(2)}
+            letterSpacing="0.6"
+            fill="#8C6239"
             style={MONO}
+            textLength={dateLine.textLength}
+            lengthAdjust={dateLine.textLength ? "spacingAndGlyphs" : undefined}
           >
-            {batchCode}
+            {dateLine.text}
           </text>
-        ) : (
-          <text x={CX} y={labelY + labelH * 0.86} textAnchor="middle" fontSize="4" letterSpacing="0.5" fill="#716B63" style={MONO}>
-            {size.replace("ml", " ML")}
-          </text>
-        )}
+        ) : null}
+        <text
+          x={CX}
+          y={batchY}
+          textAnchor="middle"
+          fontSize="4"
+          letterSpacing="0.5"
+          fill="#716B63"
+          style={MONO}
+        >
+          {showBatch ? batchCode : size.replace("ml", " ML")}
+        </text>
       </g>
     </svg>
   );

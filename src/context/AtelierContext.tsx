@@ -9,7 +9,8 @@ import {
   useReducer,
   type ReactNode,
 } from "react";
-import type { BottleSize, Concentration } from "@/data/fragrances";
+import type { BottleSize, Concentration, FragranceFamily } from "@/data/fragrances";
+import type { GlassFinish } from "@/data/studio";
 
 /* ──────────────────────────────────────────────────────────
  * Types
@@ -17,12 +18,26 @@ import type { BottleSize, Concentration } from "@/data/fragrances";
 
 /** A bespoke composition built in the "Create a Scent" atelier. */
 export interface CustomFormula {
+  /** Deterministic id — identical compositions + labels share it. */
   id: string;
+  /** Label line 1 — the fragrance title. */
   name: string;
-  topNoteId: string;
-  heartNoteId: string;
-  baseNoteId: string;
+  /** Label line 2 — optional initials or dedication. */
+  dedication: string;
+  family: FragranceFamily;
+  /** 1–2 note ids per tier (see `src/data/notes.ts`). */
+  topNoteIds: string[];
+  heartNoteIds: string[];
+  baseNoteIds: string[];
   concentration: Concentration;
+  size: BottleSize;
+  glass: GlassFinish;
+  /** Compounding date printed on the label, e.g. `JANVIER 2027`. */
+  labelDate: string;
+  /** e.g. `LOT MV-27-014`. */
+  batchCode: string;
+  /** Total price in whole euros at the time the formula was composed. */
+  price: number;
   /** ISO timestamp of when the formula was saved. */
   createdAt: string;
 }
@@ -184,15 +199,27 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function isNoteIdList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length >= 1 && value.length <= 2 && value.every((id) => typeof id === "string");
+}
+
 function isFormula(value: unknown): value is CustomFormula {
   return (
     isRecord(value) &&
     typeof value.id === "string" &&
     typeof value.name === "string" &&
-    typeof value.topNoteId === "string" &&
-    typeof value.heartNoteId === "string" &&
-    typeof value.baseNoteId === "string" &&
+    typeof value.dedication === "string" &&
+    (value.family === "Woody" || value.family === "Floral" || value.family === "Citrus" || value.family === "Amber") &&
+    isNoteIdList(value.topNoteIds) &&
+    isNoteIdList(value.heartNoteIds) &&
+    isNoteIdList(value.baseNoteIds) &&
     (value.concentration === "Eau de Parfum" || value.concentration === "Extrait") &&
+    (value.size === 50 || value.size === 100) &&
+    (value.glass === "clear" || value.glass === "amber" || value.glass === "smoked") &&
+    typeof value.labelDate === "string" &&
+    typeof value.batchCode === "string" &&
+    typeof value.price === "number" &&
+    Number.isFinite(value.price) &&
     typeof value.createdAt === "string"
   );
 }

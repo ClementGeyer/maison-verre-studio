@@ -144,3 +144,23 @@ ol {
     scroll-behavior: auto !important;
   }
 }
+
+/* ──────────────────────────────────────────────────────────
+ * Print — when a page renders a printable formula card
+ * (`[data-print-formula]`, see ScentStudio), print only that card.
+ * ────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  body:has([data-print-formula]) > :is(header, footer, .skip-link) {
+    display: none !important;
+  }
+}
