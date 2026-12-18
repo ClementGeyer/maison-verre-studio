@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import ApothecaryBottleSvg, { glassTintForFamily } from "@/components/ApothecaryBottleSvg";
 import FragranceDrawer from "@/components/FragranceDrawer";
+import { useAtelier } from "@/context/AtelierContext";
 import { formatEuro, fragranceFamilies, fragrances, type FragranceFamily } from "@/data/fragrances";
 import styles from "./CollectionSection.module.css";
 
@@ -38,6 +39,15 @@ export default function CollectionSection() {
     const trigger = returnFocusRef.current;
     if (trigger) window.requestAnimationFrame(() => trigger.focus());
   }, []);
+
+  // After "Add to Atelier Bag", swap the quick-view for the Atelier Bag drawer.
+  // Focus moves back to the card first so closing the bag returns there.
+  const { openDrawer: openAtelierBag } = useAtelier();
+  const handleAdded = useCallback(() => {
+    returnFocusRef.current?.focus();
+    setIsDrawerOpen(false);
+    openAtelierBag();
+  }, [openAtelierBag]);
 
   const announcement =
     filter === "All"
@@ -134,6 +144,7 @@ export default function CollectionSection() {
         fragrance={activeFragrance}
         isOpen={isDrawerOpen}
         onClose={closeDrawer}
+        onAdded={handleAdded}
       />
     </section>
   );

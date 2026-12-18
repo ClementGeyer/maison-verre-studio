@@ -91,6 +91,8 @@ export default function Header() {
             aria-label={bagLabel}
             aria-haspopup="dialog"
             aria-expanded={isDrawerOpen}
+            aria-controls="atelier-drawer"
+            data-atelier-bag-trigger
           >
             <span className={styles.bagWord}>Atelier </span>Bag
             <span className={styles.bagCount}>({itemCount})</span>

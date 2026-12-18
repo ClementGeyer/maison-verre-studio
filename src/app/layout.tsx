@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
+import AtelierDrawer from "@/components/AtelierDrawer";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { AtelierProvider } from "@/context/AtelierContext";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
+          <AtelierDrawer />
         </AtelierProvider>
       </body>
     </html>
