@@ -1,0 +1,23 @@
+:root {
+  --bg-canvas: #F6F2EB;
+  --bg-surface: #FCF9F4;
+  --bg-subtle: #EDE7DC;
+  --bg-dark: #1C1917;
+  --ink-primary: #1C1917;
+  --ink-secondary: #57534E;
+  --ink-muted: #716B63;
+  --ink-on-dark: #F6F2EB;
+  --accent-brass: #8C6239;
+  --accent-brass-soft: #E8DDD0;
+  --border-hairline: #DDD5C7;
+  --border-strong: #B8AC99;
+  --status-sage: #3F624D;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --max-width: 1200px;
+
+  /* Derived layout helpers (non-colour) */
+  --header-height: 68px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
