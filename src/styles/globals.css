@@ -98,6 +98,22 @@ ol {
   border-radius: var(--radius-sm);
 }
 
+/* Restrained pressed state for every enabled button. Low specificity (:where)
+ * so component styles can opt out; snaps instantly, motion-safe by design. */
+:where(button:not(:disabled)):active {
+  transform: translateY(1px);
+}
+
+/* Bottle stage — liquid, glass tint and label colours cross-fade (150ms ease)
+ * when a formula changes in the scent studio or a drawer size toggles. */
+.mv-bottle :is(path, rect, ellipse, circle, line, stop) {
+  transition:
+    fill var(--motion-micro) var(--ease-micro),
+    fill-opacity var(--motion-micro) var(--ease-micro),
+    stroke var(--motion-micro) var(--ease-micro),
+    stop-color var(--motion-micro) var(--ease-micro);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -140,8 +156,14 @@ ol {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  :where(button:not(:disabled)):active {
+    transform: none;
   }
 }
 

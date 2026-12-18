@@ -73,8 +73,8 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro);
 }
 
 .cta:hover {
