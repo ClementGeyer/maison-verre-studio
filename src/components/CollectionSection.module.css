@@ -38,7 +38,7 @@
 }
 
 .filter {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
@@ -47,9 +47,9 @@
   letter-spacing: 0.03em;
   color: var(--ink-secondary);
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet),
-    border-color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
 }
 
 .filter:hover {
@@ -78,7 +78,7 @@
   min-width: 0;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
-  transition: border-color 200ms var(--ease-quiet);
+  transition: border-color var(--motion-micro) var(--ease-micro);
 }
 
 .card:hover,
@@ -99,7 +99,7 @@
   max-width: 240px;
   height: auto;
   aspect-ratio: 4 / 5;
-  transition: transform 400ms var(--ease-quiet);
+  transition: transform var(--motion-micro) var(--ease-micro);
 }
 
 .card:hover .bottle {
@@ -201,7 +201,7 @@
 }
 
 .inspect span {
-  transition: transform 200ms var(--ease-quiet);
+  transition: transform var(--motion-micro) var(--ease-micro);
 }
 
 .card:hover .inspect span {

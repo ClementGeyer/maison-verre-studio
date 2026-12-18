@@ -80,8 +80,8 @@
   background: var(--bg-surface);
   cursor: pointer;
   transition:
-    border-color 200ms var(--ease-quiet),
-    box-shadow 200ms var(--ease-quiet);
+    border-color var(--motion-micro) var(--ease-micro),
+    box-shadow var(--motion-micro) var(--ease-micro);
 }
 
 .card:hover {
@@ -230,7 +230,7 @@
   align-items: center;
   gap: 1px;
   min-width: 0;
-  min-height: 40px;
+  min-height: 44px;
   aspect-ratio: 1;
   padding: 0;
   border: 1px solid var(--border-hairline);
@@ -238,9 +238,9 @@
   background: var(--bg-canvas);
   font-variant-numeric: tabular-nums;
   transition:
-    background-color 160ms var(--ease-quiet),
-    border-color 160ms var(--ease-quiet),
-    color 160ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro);
 }
 
 .dayNumber {
@@ -331,8 +331,8 @@
   border-radius: var(--radius-sm);
   background: var(--bg-canvas);
   transition:
-    background-color 160ms var(--ease-quiet),
-    border-color 160ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
 }
 
 .slot:hover:not(:disabled) {
@@ -457,7 +457,7 @@
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   cursor: pointer;
-  transition: border-color 160ms var(--ease-quiet);
+  transition: border-color var(--motion-micro) var(--ease-micro);
 }
 
 .addOn:hover {
@@ -537,11 +537,11 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   font-size: 16px;
-  transition: border-color 160ms var(--ease-quiet);
+  transition: border-color var(--motion-micro) var(--ease-micro);
 }
 
 .input:focus-visible {
@@ -590,7 +590,7 @@
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  transition: background-color 200ms var(--ease-quiet);
+  transition: background-color var(--motion-micro) var(--ease-micro);
 }
 
 .submit:hover {

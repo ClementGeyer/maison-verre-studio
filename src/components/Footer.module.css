@@ -44,21 +44,21 @@
 
 .list {
   display: grid;
-  gap: 2px;
+  gap: 0;
   font-size: 14px;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--ink-primary);
   overflow-wrap: anywhere;
   background-image: linear-gradient(var(--accent-brass), var(--accent-brass));
   background-size: 0 1px;
-  background-position: 0 calc(100% - 6px);
+  background-position: 0 calc(100% - 12px);
   background-repeat: no-repeat;
-  transition: background-size 260ms var(--ease-quiet);
+  transition: background-size var(--motion-micro) var(--ease-micro);
 }
 
 .link:hover {

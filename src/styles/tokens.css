@@ -11,6 +11,8 @@
   --accent-brass-soft: #E8DDD0;
   --border-hairline: #DDD5C7;
   --border-strong: #B8AC99;
+  /* Form-control boundary: >=3:1 against canvas, surface & subtle (WCAG 1.4.11). */
+  --border-control: #8A7F70;
   --status-sage: #3F624D;
   --radius-sm: 2px;
   --radius-md: 4px;
@@ -20,4 +22,12 @@
   --header-height: 68px;
   --gutter: clamp(20px, 4vw, 48px);
   --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Motion — restrained editorial micro-interactions.
+   * Hover / active / selection feedback uses a single 150ms ease;
+   * larger structural motion (drawer slide, formula meter) keeps --ease-quiet.
+   * Everything collapses under prefers-reduced-motion (see globals.css). */
+  --motion-micro: 150ms;
+  --ease-micro: ease;
+  --motion-drawer: 320ms;
 }

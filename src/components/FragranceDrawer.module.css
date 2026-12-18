@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 200;
   visibility: hidden;
-  transition: visibility 0s linear 360ms;
+  transition: visibility 0s linear var(--motion-drawer);
 }
 
 .open {
@@ -16,7 +16,7 @@
   inset: 0;
   background: rgb(28 25 23 / 0.42);
   opacity: 0;
-  transition: opacity 320ms var(--ease-quiet);
+  transition: opacity var(--motion-drawer) var(--ease-quiet);
 }
 
 .open .backdrop {
@@ -35,7 +35,7 @@
   border-left: 1px solid var(--border-hairline);
   box-shadow: -24px 0 48px rgb(28 25 23 / 0.08);
   transform: translateX(100%);
-  transition: transform 360ms var(--ease-quiet);
+  transition: transform var(--motion-drawer) var(--ease-quiet);
 }
 
 .open .panel {
@@ -159,8 +159,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro);
 }
 
 .size + .size {
@@ -327,9 +327,9 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet),
-    border-color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
 }
 
 .add {

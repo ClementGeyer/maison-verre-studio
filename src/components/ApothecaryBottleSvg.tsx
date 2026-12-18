@@ -233,7 +233,7 @@ export default function ApothecaryBottleSvg({
     <svg
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={className ? `mv-bottle ${className}` : "mv-bottle"}
       style={style}
       {...a11y}
     >

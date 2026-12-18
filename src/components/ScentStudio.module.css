@@ -142,8 +142,8 @@
   min-width: 0;
   background: var(--bg-subtle);
   transition:
-    flex-grow 420ms var(--ease-quiet),
-    background-color 420ms var(--ease-quiet);
+    flex-grow var(--motion-drawer) var(--ease-quiet),
+    background-color var(--motion-drawer) var(--ease-quiet);
 }
 
 .legend {
@@ -253,8 +253,8 @@
   text-align: left;
   color: var(--ink-muted);
   transition:
-    color 200ms var(--ease-quiet),
-    border-color 200ms var(--ease-quiet);
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
 }
 
 .stepButton:hover {
@@ -398,9 +398,9 @@
   background: var(--bg-surface);
   cursor: pointer;
   transition:
-    border-color 200ms var(--ease-quiet),
-    background-color 200ms var(--ease-quiet),
-    box-shadow 200ms var(--ease-quiet);
+    border-color var(--motion-micro) var(--ease-micro),
+    background-color var(--motion-micro) var(--ease-micro),
+    box-shadow var(--motion-micro) var(--ease-micro);
 }
 
 .card:hover {
@@ -484,7 +484,7 @@
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: 50%;
 }
 
@@ -595,7 +595,7 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   font-family: var(--font-serif), Georgia, serif;
@@ -646,8 +646,8 @@
   letter-spacing: 0.08em;
   cursor: pointer;
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro);
 }
 
 .chip:hover {
@@ -685,9 +685,9 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   transition:
-    background-color 200ms var(--ease-quiet),
-    color 200ms var(--ease-quiet),
-    border-color 200ms var(--ease-quiet);
+    background-color var(--motion-micro) var(--ease-micro),
+    color var(--motion-micro) var(--ease-micro),
+    border-color var(--motion-micro) var(--ease-micro);
 }
 
 .primary {
@@ -879,7 +879,7 @@
   color: var(--ink-on-dark);
   font-size: 14px;
   box-shadow: 0 12px 32px rgb(28 25 23 / 0.18);
-  animation: toastIn 320ms var(--ease-quiet);
+  animation: toastIn var(--motion-drawer) var(--ease-quiet);
 }
 
 @keyframes toastIn {
