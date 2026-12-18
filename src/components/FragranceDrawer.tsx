@@ -13,6 +13,8 @@ interface FragranceDrawerProps {
   onClose: () => void;
   /** Changes on every open — resets size selection and confirmation state. */
   sessionKey: number;
+  /** Called after a bottle is added — the parent hands off to the Atelier Bag drawer. */
+  onAdded?: () => void;
 }
 
 const SIZES: readonly BottleSize[] = [50, 100];
@@ -20,7 +22,7 @@ const SIZES: readonly BottleSize[] = [50, 100];
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function FragranceDrawer({ fragrance, isOpen, onClose, sessionKey }: FragranceDrawerProps) {
+export default function FragranceDrawer({ fragrance, isOpen, onClose, sessionKey, onAdded }: FragranceDrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -81,13 +83,21 @@ export default function FragranceDrawer({ fragrance, isOpen, onClose, sessionKey
             <span aria-hidden="true" />
           </button>
         </div>
-        {fragrance ? <DrawerContent key={`${fragrance.id}-${sessionKey}`} fragrance={fragrance} titleId={titleId} /> : null}
+        {fragrance ? <DrawerContent key={`${fragrance.id}-${sessionKey}`} fragrance={fragrance} titleId={titleId} onAdded={onAdded} /> : null}
       </div>
     </div>
   );
 }
 
-function DrawerContent({ fragrance, titleId }: { fragrance: Fragrance; titleId: string }) {
+function DrawerContent({
+  fragrance,
+  titleId,
+  onAdded,
+}: {
+  fragrance: Fragrance;
+  titleId: string;
+  onAdded?: () => void;
+}) {
   const { addBagItem } = useAtelier();
   const [size, setSize] = useState<BottleSize>(50);
   const [addedSize, setAddedSize] = useState<BottleSize | null>(null);
@@ -103,6 +113,7 @@ function DrawerContent({ fragrance, titleId }: { fragrance: Fragrance; titleId: 
       unitPrice: price,
     });
     setAddedSize(size);
+    onAdded?.();
   };
 
   const pyramid = [
